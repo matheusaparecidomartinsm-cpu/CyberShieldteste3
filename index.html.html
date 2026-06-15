@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CyberShield | Segurança Digital Avançada</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c12;
+            color: #eef2ff;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #11151f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a5c6e;
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3e8a9c;
+        }
+
+        /* Typography & Utilities */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(46, 125, 140, 0.2);
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff, #72f1f0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .section-subhead {
+            color: #8d9bb0;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #0f5e6e, #1b98a8);
+            color: white;
+            box-shadow: 0 4px 12px rgba(27, 152, 168, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #127785, #24b3c7);
+            box-shadow: 0 8px 20px rgba(27, 152, 168, 0.5);
+        }
+
+        .btn-outline-light {
+            border: 1.5px solid #2e7d8c;
+            background: transparent;
+            color: #c0e0e8;
+        }
+        .btn-outline-light:hover {
+            background: rgba(46, 125, 140, 0.2);
+            border-color: #5bc0d0;
+            color: white;
+        }
+
+        /* Header / Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 12, 18, 0.85);
+            border-bottom: 1px solid rgba(46, 125, 140, 0.5);
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: #3bc9db;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #cfdfed;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #5ad7e8;
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            color: #eef2ff;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            background: radial-gradient(circle at 20% 30%, #0f1a24, #05070c);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+        }
+        .hero-badge {
+            background: rgba(59, 201, 219, 0.15);
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #90e3ef;
+            border: 1px solid rgba(59, 201, 219, 0.4);
+        }
+        .hero-content h1 {
+            font-size: 3.4rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #b9c8e6;
+            max-width: 550px;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            margin-top: 40px;
+        }
+        .stat-item h3 {
+            font-size: 1.8rem;
+            color: #3bc9db;
+        }
+        .hero-icon {
+            flex: 0.8;
+            text-align: center;
+            font-size: 12rem;
+            color: #1e7b8c;
+            opacity: 0.7;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .service-card {
+            background: rgba(18, 24, 34, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 32px 24px;
+            transition: 0.25s;
+            border: 1px solid rgba(46, 125, 140, 0.3);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: #3bc9db;
+            background: rgba(25, 35, 50, 0.8);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #4cc9d8;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+        .service-card p {
+            color: #9aaec9;
+        }
+
+        /* Sobre / Threat Meter */
+        .threat-section {
+            background: linear-gradient(145deg, #0b1018, #070b12);
+        }
+        .two-columns {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .threat-meter {
+            background: #0f141f;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #2a3b4e;
+        }
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .meter-bar-bg {
+            background: #1f2a3a;
+            height: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .meter-fill {
+            width: 37%;
+            height: 100%;
+            background: linear-gradient(90deg, #2c8f9e, #56d0e0);
+            border-radius: 12px;
+            transition: width 0.8s ease;
+        }
+        .info-list {
+            margin-top: 28px;
+            list-style: none;
+        }
+        .info-list li {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .info-list i.fa-check-circle {
+            color: #3bc9db;
+        }
+
+        /* Planos */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .plan-card {
+            background: #0f151f;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #253544;
+        }
+        .plan-card.featured {
+            border: 1px solid #3bc9db;
+            background: #11212e;
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(59,201,219,0.2);
+        }
+        .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 20px 0;
+            color: #eef2ff;
+        }
+        .price small {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        .plan-features {
+            list-style: none;
+            margin: 28px 0;
+            text-align: left;
+        }
+        .plan-features li {
+            margin: 12px 0;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Contato / Form */
+        .contact-form {
+            background: #0c111b;
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid #283d4a;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            background: #0c111b;
+            border: 1px solid #2d4455;
+            padding: 14px 18px;
+            border-radius: 28px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3bc9db;
+            box-shadow: 0 0 0 3px rgba(59,201,219,0.2);
+        }
+        textarea {
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #05070c;
+            padding: 48px 0 32px;
+            border-top: 1px solid #16212b;
+        }
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .footer-brand p {
+            color: #8195b0;
+            margin-top: 12px;
+        }
+        .social-icons a {
+            color: #9eb2ce;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            color: #5ad7e8;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 48px;
+            color: #5a6f8a;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 860px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #0a0c12dd;
+                backdrop-filter: blur(20px);
+                padding: 20px;
+                border-radius: 24px;
+                margin-top: 16px;
+                gap: 18px;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .hero-icon {
+                font-size: 8rem;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+            }
+        }
+        .btn-mute {
+            background: none;
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="navbar">
+                <div class="logo">Cyber<span>Shield</span></div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#services">Serviços</a></li>
+                    <li><a href="#about">Inteligência</a></li>
+                    <li><a href="#pricing">Planos</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero / Home -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-shield-haltered"></i> Proteção 360°</div>
+                    <h1>Defesa cibernética <br> para o amanhã</h1>
+                    <p class="hero-desc">Monitore, previna e responda a ameaças em tempo real. Segurança de nível enterprise para empresas e indivíduos.</p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="#contact" class="btn btn-primary"><i class="fas fa-lock"></i> Começar agora</a>
+                        <a href="#services" class="btn btn-outline-light"><i class="fas fa-chevron-circle-right"></i> Explorar soluções</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><h3>+2.8k</h3><span>Ameaças neutralizadas</span></div>
+                        <div class="stat-item"><h3>99.9%</h3><span>Eficácia em testes</span></div>
+                        <div class="stat-item"><h3>24/7</h3><span>Resposta ativa</span></div>
+                    </div>
+                </div>
+                <div class="hero-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços -->
+        <section id="services">
+            <div class="container">
+                <h2>Serviços especializados</h2>
+                <div class="section-subhead">Protegemos cada camada da sua infraestrutura digital</div>
+                <div class="services-grid">
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-network-wired"></i></div><h3>Auditoria de Rede</h3><p>Análise completa de vulnerabilidades e hardening de perímetro.</p></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-user-secret"></i></div><h3>Red Team</h3><p>Simulação realística de ataques para testar sua resiliência.</p></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-cloud-upload-alt"></i></div><h3>Segurança em Cloud</h3><p>Proteção para AWS, Azure e ambientes híbridos.</p></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-shield-alt"></i></div><h3>SIEM & SOAR</h3><p>Monitoramento centralizado e automação de resposta.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre / Threat Intelligence -->
+        <section id="about" class="threat-section">
+            <div class="container two-columns">
+                <div>
+                    <h2>Inteligência contra ameaças</h2>
+                    <p class="section-subhead" style="margin-bottom: 1rem;">Utilizamos machine learning e feeds globais para proteger antes do impacto.</p>
+                    <ul class="info-list">
+                        <li><i class="fas fa-check-circle"></i> Detecção de malware zero-day</li>
+                        <li><i class="fas fa-check-circle"></i> Análise comportamental de endpoints</li>
+                        <li><i class="fas fa-check-circle"></i> Threat Hunting 24 horas</li>
+                        <li><i class="fas fa-check-circle"></i> Compliance LGPD / GDPR</li>
+                    </ul>
+                </div>
+                <div class="threat-meter">
+                    <div class="meter-label"><span><i class="fas fa-skull-crosswalk"></i> Nível de risco atual</span><span>Crítico: 37%</span></div>
+                    <div class="meter-bar-bg"><div class="meter-fill" id="riskMeterFill" style="width: 37%;"></div></div>
+                    <p style="margin-top: 18px; font-size: 0.85rem;">Baseado em análise de tráfego e inteligência de ameaças em tempo real.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Planos / Preços -->
+        <section id="pricing">
+            <div class="container">
+                <h2>Planos de proteção</h2>
+                <div class="section-subhead">Escolha o pacote ideal para suas necessidades, sem surpresas.</div>
+                <div class="pricing-grid">
+                    <div class="plan-card">
+                        <h3>Essencial</h3>
+                        <div class="price">R$ 189<small>/mês</small></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Scanner de vulnerabilidades</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Proteção anti-malware</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Relatórios mensais</li>
+                            <li><i class="fas fa-times-circle" style="color:#7c8ea0"></i> Resposta a incidentes</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-light" style="width: 100%; justify-content: center;">Assinar</a>
+                    </div>
+                    <div class="plan-card featured">
+                        <h3>Shield Pro <i class="fas fa-crown" style="color:#f5b042; font-size: 1rem;"></i></h3>
+                        <div class="price">R$ 459<small>/mês</small></div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Tudo do Essencial +</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> SOC 24/7 (Suporte prioritário)</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Teste de intrusão anual</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Resposta a incidentes em 1h</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="width: 100%; justify-content: center;">Garantir Pro</a>
+                    </div>
+                    <div class="plan-card">
+                        <h3>Enterprise</h3>
+                        <div class="price">Custom</div>
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Arquiteura dedicada</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Threat Hunting avançado</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> Consultoria estratégica</li>
+                            <li><i class="fas fa-check-circle" style="color:#3bc9db"></i> SLA personalizado</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-light" style="width: 100%; justify-content: center;">Falar com especialista</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato / Formulário -->
+        <section id="contact">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2>Fale com a CyberShield</h2>
+                    <p class="section-subhead" style="margin-bottom: 0;">Solicite uma análise gratuita ou tire dúvidas sobre soluções.</p>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Nome completo *" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="E-mail corporativo *" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea rows="4" placeholder="Como podemos ajudar? (ex: vulnerabilidade, consultoria, etc)" id="message"></textarea>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                        </div>
+                        <div id="formFeedback" style="margin-top: 20px; font-size: 0.9rem;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 8px;">Cyber<span>Shield</span></div>
+                <p>Inovação e proteção contra o cibercrime.<br> Segurança que inspira confiança.</p>
+                <div class="social-icons" style="margin-top: 20px;">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4>Recursos</h4>
+                <ul style="list-style: none; margin-top: 12px;">
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">Blog Técnico</a></li>
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">Relatório de Ameaças</a></li>
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">Central de Ajuda</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Legal</h4>
+                <ul style="list-style: none; margin-top: 12px;">
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">Privacidade</a></li>
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">Termos de uso</a></li>
+                    <li><a href="#" style="color:#9bb4d0; text-decoration: none;">LGPD</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <i class="fas fa-shield-haltered"></i> 2025 CyberShield Security – Protegendo o futuro digital.
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Animate risk meter on scroll (simple intersection)
+        const meterFill = document.getElementById('riskMeterFill');
+        const aboutSection = document.getElementById('about');
+        let animated = false;
+        function animateMeter() {
+            if(!animated && meterFill) {
+                meterFill.style.width = '37%';
+                animated = true;
+            }
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateMeter();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        if(aboutSection) observer.observe(aboutSection);
+        else animateMeter();
+
+        // Smooth anchor scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if(target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Form submission simulation + cyber alert
+        const contactForm = document.getElementById('contactForm');
+        const feedbackDiv = document.getElementById('formFeedback');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            if(!name || !email) {
+                feedbackDiv.innerHTML = '<span style="color:#ff9f6e;"><i class="fas fa-exclamation-triangle"></i> Preencha nome e e-mail corretamente.</span>';
+                return;
+            }
+            feedbackDiv.innerHTML = '<span style="color:#5bc0d0;"><i class="fas fa-spinner fa-pulse"></i> Criptografando e enviando...</span>';
+            setTimeout(() => {
+                feedbackDiv.innerHTML = '<span style="color:#9bdf6e;"><i class="fas fa-check-circle"></i> Mensagem recebida! Nossa equipe de CSIRT responderá em até 24h.</span>';
+                contactForm.reset();
+                setTimeout(() => {
+                    feedbackDiv.innerHTML = '';
+                }, 5000);
+            }, 1200);
+        });
+
+        // Optional: dynamic update of year on copyright? not needed
+        console.log("CyberShield - site de segurança ativo");
+    </script>
+</body>
+</html>
